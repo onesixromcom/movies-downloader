@@ -153,12 +153,16 @@ class MainActivity : ComponentActivity() {
             if (current.transliterate) Transliteration.fileName(name) else DownloadItem.safeName(name)
         }
         val subfolder = if (page.isSeries && current.seriesSubfolder) fileName(page.title) else null
+        // Padded over all episodes of the voice, not only the selected ones: same width in every download.
+        val episodeTitles = voice.episodes.map { it.title }
+            .let { if (page.isSeries && current.episodeLeadingZeros) EpisodeNumbers.pad(it) else it }
         val items = addState.selected.sorted().map { index ->
             val episode = voice.episodes[index]
+            val episodeTitle = episodeTitles[index]
             val base = when {
                 // The folder already has the show name.
-                page.isSeries && subfolder != null && current.episodeNameOnly -> episode.title
-                page.isSeries -> "${page.title} - ${episode.title}"
+                page.isSeries && subfolder != null && current.episodeNameOnly -> episodeTitle
+                page.isSeries -> "${page.title} - $episodeTitle"
                 else -> page.title
             }
             // Every voice is a separate file.

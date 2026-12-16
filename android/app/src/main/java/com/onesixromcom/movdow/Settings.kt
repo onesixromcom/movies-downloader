@@ -11,6 +11,8 @@ data class AppSettings(
     val seriesSubfolder: Boolean = true,
     /** With [seriesSubfolder]: file names without the show name ("Season 1 Episode 1.mp4"). */
     val episodeNameOnly: Boolean = false,
+    /** "Серія 01" when the season has 10–99 episodes, "Серія 001" for 100–999 (see [EpisodeNumbers]). */
+    val episodeLeadingZeros: Boolean = true,
     val autoFirstVoice: Boolean = false,
     val quality: String = "720",
     val subtitles: Boolean = true,
@@ -42,6 +44,7 @@ class SettingsRepository private constructor(context: Context) {
             .putString("folderUri", settings.folderUri)
             .putBoolean("seriesSubfolder", settings.seriesSubfolder)
             .putBoolean("episodeNameOnly", settings.episodeNameOnly)
+            .putBoolean("episodeLeadingZeros", settings.episodeLeadingZeros)
             .putBoolean("autoFirstVoice", settings.autoFirstVoice)
             .putString("quality", settings.quality)
             .putBoolean("subtitles", settings.subtitles)
@@ -57,6 +60,7 @@ class SettingsRepository private constructor(context: Context) {
             folderUri = prefs.getString("folderUri", defaults.folderUri),
             seriesSubfolder = prefs.getBoolean("seriesSubfolder", defaults.seriesSubfolder),
             episodeNameOnly = prefs.getBoolean("episodeNameOnly", defaults.episodeNameOnly),
+            episodeLeadingZeros = prefs.getBoolean("episodeLeadingZeros", defaults.episodeLeadingZeros),
             autoFirstVoice = prefs.getBoolean("autoFirstVoice", defaults.autoFirstVoice),
             quality = prefs.getString("quality", defaults.quality) ?: defaults.quality,
             subtitles = prefs.getBoolean("subtitles", defaults.subtitles),

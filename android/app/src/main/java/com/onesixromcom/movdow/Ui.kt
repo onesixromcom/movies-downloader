@@ -539,6 +539,13 @@ private fun SettingsTab(
             onChange = { value -> onChange { it.copy(episodeNameOnly = value) } },
         )
         SwitchRow(
+            title = "Leading zeros in episode numbers",
+            description = "Files sort in order: \"Episode 01\" … \"Episode 12\" when the season has 10–99 episodes, " +
+                "\"Episode 001\" for 100 or more. Seasons with up to 9 episodes are not changed.",
+            checked = settings.episodeLeadingZeros,
+            onChange = { value -> onChange { it.copy(episodeLeadingZeros = value) } },
+        )
+        SwitchRow(
             title = "Transliterate file names",
             description = "Ukrainian letters to Latin (official transliteration), lowercase, \"_\" instead of spaces, for folders too. " +
                 "\"The Perfect Sadness\" -> the_perfect_sadness.mp4",
