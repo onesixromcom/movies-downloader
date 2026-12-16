@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,8 +15,7 @@ android {
         // 26: MediaMuxer(FileDescriptor) to write mp4 into the chosen folder.
         minSdk = 26
         targetSdk = 35
-        versionName = "1.4.1"
-        // 1.2.3 -> 10203
+        versionName = "1.5.0"
         versionCode = versionName!!.split(".").fold(0) { code, part -> code * 100 + part.toInt() }
         base.archivesName = "$applicationId-v.$versionName"
     }
@@ -58,8 +59,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

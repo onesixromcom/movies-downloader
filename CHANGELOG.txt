@@ -1,5 +1,10 @@
 CHANGELOG
 
+1.5.0
+- fix kotlin builds
+- fix monochrome icon
+- add leading zero to episodes
+
 1.4.1
 - range slider to select episdes
 
